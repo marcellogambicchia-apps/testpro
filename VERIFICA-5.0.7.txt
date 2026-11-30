@@ -1,0 +1,7 @@
+Verifiche effettive 5.0.7:
+- 55 blocchi JavaScript inline e 5 file JavaScript applicativi: controllo di sintassi Node superato.
+- 55 hash CSP inline corrispondenti; 17 hash risorse SW corrispondenti.
+- 18 asserzioni: classificatore e parser estratti dal sorgente aggiornato, sul testo con coordinate PDF.js del cedolino reale di gennaio 2025 e su casi sintetici. 24 campi economici/previdenziali, ferie/PAR e conto ore; data valuta esplicita, celle mancanti conservate come null. Il PDF non è contenuto nel pacchetto.
+- 10 asserzioni: lettura incrociata con validatore archiviato Lanna 1.0.0 su dati sintetici, JSON v3 e AES-GCM, controllo hash e password errata. Non è stato testato un backup reale completo della versione Lanna corrente su iPhone.
+- Avvio integrale Chromium via HTTP locale bloccato dall'ambiente (ERR_BLOCKED_BY_ADMINISTRATOR); download reale, Web Share Safari, ripristino sul dispositivo, notifiche, grafici e tastiera non ricollaudati end-to-end. Nessuna garanzia di stabilità definitiva.
+- Cinque file applicativi modificati; nessuna modifica alle risorse libreria, manifest, worker push, icone o formati dei dati.

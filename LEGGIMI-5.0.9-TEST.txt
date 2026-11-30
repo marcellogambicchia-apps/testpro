@@ -1,0 +1,11 @@
+Wallet-PRO 5.0.9 TEST — Porting web sperimentale
+
+Origini: Wallet-PRO-main-2.zip (repository); Wallet-PRO 5.0.8.1 TEST (index di partenza); Lanna-TEST(1).zip (www/index.html). Gli originali non sono stati modificati.
+
+Integrati nel codice: E71 categorie e ricorrenze, tutorial e tema, W93 formule/widget Dashboard, grafici e widget da chat, motore Smart Trends, aggiornamenti grafici e periodi. Conservati i moduli Wallet di OneSignal, protezione locale, IndexedDB, backup JSON e importazione PDF, icone, manifest e workflow GitHub. I moduli nativi iOS non sono trasferiti: Siri, WidgetKit, Apple Watch, Face ID nativo, SQLite nativo, CarPlay.
+
+Collaudo: 99 controlli automatici (test/check-5.0.9.cjs), simulazione installazione/attivazione/cache offline del service worker (tests/check-sw-5.0.9.cjs). NON collaudati browser reale, Safari/iPhone, consegna push OneSignal, migrazione di un archivio reale, acquisizione PDF reale, interazioni widget e chat end-to-end. Il browser di collaudo ha rifiutato la navigazione (ERR_BLOCKED_BY_ADMINISTRATOR). Non è una release stabile né è dimostrata la parità funzionale completa.
+
+Prima di installare: esporta e conserva un backup JSON del Wallet-PRO in uso. Per test isolato utilizza un sito/origine separata (gli archivi browser sono legati all'origine; un percorso sullo stesso dominio non garantisce isolamento). Non pubblicare su main/produzione fino al collaudo. In un sito di TEST la consegna OneSignal potrebbe richiedere configurazione dell'origine autorizzata; non modificare l'App ID di produzione senza un progetto di test. Non inviare notifiche globali.
+
+ZIP completo: contenuto alla radice del repository; patch: soltanto i file aggiunti/modificati rispetto a Wallet-PRO-main-2.zip, da sovrascrivere in una copia TEST del repository. Nessuna eliminazione richiesta. Nessun Vite, build o server richiesto in produzione. Per test statici: node tests/check-5.0.9.cjs e node tests/check-sw-5.0.9.cjs. I test storici 3.1.0 sono preservati ma non applicabili a questa versione.

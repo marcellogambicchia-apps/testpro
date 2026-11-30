@@ -1,0 +1,8 @@
+WALLET-PRO 5.0.5 — VERIFICHE
+- 55/55 hash CSP verificati con DOMParser Chromium; nessun attributo evento inline, nessun ID statico duplicato.
+- 60/60 controlli sintassi JavaScript applicativa (node --check).
+- 10/10 test OneSignal simulati: startup, scope/path originali, opt-in/out, sincronizzazione, worker e reset.
+- 11/11 test aggiuntivi simulati: Timeout, spunta non verificata, preferenza conservata, errori SDK/CSP, verifica HTTP worker, ID/token presenti ma non esposti, aggiornamento della spunta.
+- 20/20 test Service Worker simulati; 17/17 hash risorse.
+- Configurazione 3.1.0: parametri invariati; OneSignalSDKWorker.js identico all'originale. Nessuna variazione al manifest.
+- Limite: non riprodotto il Timeout reale su iPhone; non confermata la causa. Nessun test push reale o modifica GitHub.

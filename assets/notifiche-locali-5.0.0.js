@@ -37,9 +37,9 @@ if(window.wp417NotificationsStarted)return;window.wp417NotificationsStarted=true
  const toggle=$('wpNotifyDevice'); let busy=false, os=null, loading=null, ready=false;
  const permission=()=>typeof Notification==='undefined'?'unsupported':Notification.permission;
  const sub=()=>os?.User?.PushSubscription;
- const actual=()=>!!(sub()?.optedIn&&permission()==='granted');
+ const actual=()=>!!(sub()?.optedIn&&sub()?.id&&sub()?.token&&permission()==='granted');
  function saveChoice(value){prefs.onDevice=!!value;store();}
- function render(){toggle.checked=os?actual():!!prefs.onDevice;toggle.disabled=busy||!ready;
+ function render(){toggle.checked=actual();toggle.disabled=busy||!ready;
   if(busy)return;
   if(!navigator.onLine){status('OneSignal: connessione assente.');return;}
   if(!ready)return;
@@ -49,23 +49,23 @@ if(window.wp417NotificationsStarted)return;window.wp417NotificationsStarted=true
  function checkSupport(){if(!window.isSecureContext)throw Error('Apri Wallet-PRO via HTTPS.');if(!('serviceWorker' in navigator)||!('Notification' in window))throw Error('Su iPhone apri Wallet-PRO dalla schermata Home.');}
  async function getPush(){checkSupport();if(!navigator.onLine)throw Error('Connessione assente.');if(!window.walletProOneSignalReady)throw Error('Configurazione OneSignal non caricata.');let timer;try{return await Promise.race([window.walletProOneSignalReady,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('SDK non inizializzato: ricarica online.')),15000)})]);}finally{clearTimeout(timer);}}
  // Original v3.1.0 startup and synchronization with the SDK's real subscription.
- function sync(){if(!busy&&os){saveChoice(actual());render();}}
+ function sync(){if(!busy&&os){if(actual()||permission()==='denied'||sub()?.optedIn===false)saveChoice(actual());render();}}
  function watch(){sub().addEventListener('change',sync);os.Notifications.addEventListener?.('permissionChange',sync);}
  async function refresh(){if(busy||loading)return loading;if(!navigator.onLine){render();return;}
   loading=(async()=>{try{if(!os){status('Connessione a OneSignal…');os=await getPush();if(os.Notifications.isPushSupported?.()===false){os=null;throw Error('Web Push non supportato da questo browser.');}watch();}ready=true;sync();
-  }catch(e){ready=false;toggle.disabled=true;status('OneSignal: '+(e.message||String(e)));}finally{loading=null;}})();return loading;
+  }catch(e){ready=false;toggle.disabled=true;toggle.checked=false;window.WalletProPushDiagnostics?.mark('Verifica SDK fallita',e.message||e);status('OneSignal: '+(e.message||String(e))+' · Apri DEBUG per la causa.');}finally{loading=null;}})();return loading;
  }
  // Handle original initializer rejection even if local database boot is delayed.
  window.walletProOneSignalReady?.catch(()=>{});
- $('wpNotifyOpen').checked=!!prefs.onOpen;toggle.checked=!!prefs.onDevice;toggle.disabled=true;
+ $('wpNotifyOpen').checked=!!prefs.onOpen;toggle.checked=false;toggle.disabled=true;
  $('wpNotifyOpen').addEventListener('change',function(){prefs.onOpen=this.checked;store();draw()});
  toggle.addEventListener('change',async function(){const desired=toggle.checked;if(!ready||busy||!os){render();return;}busy=true;toggle.disabled=true;
-  try{if(desired){status('Attivazione OneSignal…');if(permission()!=='granted')await os.Notifications.requestPermission();if(permission()!=='granted')throw Error('Autorizzazione notifiche non concessa.');await sub().optIn();if(!actual())throw Error('Iscrizione non ancora attiva. Riprova tra qualche secondo.');}
+  try{if(desired){status('Attivazione OneSignal…');if(permission()!=='granted')await os.Notifications.requestPermission();if(permission()!=='granted')throw Error('Autorizzazione notifiche non concessa.');await sub().optIn();if(!actual())throw Error('Iscrizione in attesa di conferma (ID/token). Verrà aggiornata automaticamente.');}
    else{await sub().optOut();if(sub().optedIn)throw Error('Disattivazione non confermata');}
    busy=false;sync();
-  }catch(e){busy=false;sync();status('OneSignal: '+(e.message||String(e)));}finally{busy=false;toggle.disabled=!ready;toggle.checked=actual();}
+  }catch(e){busy=false;sync();window.WalletProPushDiagnostics?.mark('Cambio iscrizione fallito',e.message||e);status('OneSignal: '+(e.message||String(e)));}finally{busy=false;toggle.disabled=!ready;toggle.checked=actual();}
  });
- $('wpNotifyTest').addEventListener('click',async function(){await refresh();if(!os||!ready)return;try{const regs=await navigator.serviceWorker.getRegistrations();const root=new URL('./',location.href).href;const push=regs.find(r=>r.scope===new URL('onesignal/',root).href);const pwa=regs.find(r=>r.scope===root);status('Permesso: '+permission()+' · Iscrizione: '+(actual()?'attiva':'non confermata')+' · ID: '+(sub().id||'assente')+' · Token: '+(sub().token?'presente':'assente')+' · Worker push: '+(push?.active?'attivo':'non attivo')+' · Worker offline: '+(pwa?.active?'attivo':'non attivo')+'. Per una vera push usa la dashboard OneSignal.');}catch(e){status('Diagnostica: '+e.message);}});
+ $('wpNotifyTest').addEventListener('click',async function(){await refresh();await window.WalletProPushDiagnostics?.check();if(!os||!ready){const d=window.WalletProPushDiagnostics?.snapshot();status('OneSignal non pronto · '+(d?.events?.at(-1)?.detail||'verifica DEBUG')+' · '+(d?.workerHTTP||'worker non verificato')+'. Copia il DEBUG.');return;}try{const regs=await navigator.serviceWorker.getRegistrations();const root=new URL('./',location.href).href;const push=regs.find(r=>r.scope===new URL('onesignal/',root).href);const pwa=regs.find(r=>r.scope===root);status('Permesso: '+permission()+' · Iscrizione: '+(actual()?'attiva':'non confermata')+' · ID: '+(sub().id||'assente')+' · Token: '+(sub().token?'presente':'assente')+' · Worker push: '+(push?.active?'attivo':'non attivo')+' · Worker offline: '+(pwa?.active?'attivo':'non attivo')+'. Per una vera push usa la dashboard OneSignal.');}catch(e){status('Diagnostica: '+e.message);}});
  refresh();window.addEventListener('online',refresh);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
  window.LannaResetNotifications=async()=>{if(prefs.onDevice||sub()?.optedIn){const sdk=os||await getPush();await sdk.User.PushSubscription.optOut();if(sdk.User.PushSubscription.optedIn)throw Error('Disattivazione push non verificata');}saveChoice(false);render();};
  draw();window.addEventListener('lanna:language-changed',draw);window.addEventListener('walletpro:reminders-changed',draw);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});

@@ -1,11 +1,4 @@
-PATCH GITHUB — dalla 5.0.3 originale. Sostituisci i seguenti cinque file rispettando i percorsi:
-index.html
-sw.js
-version.json
-assets/onesignal-config-5.0.0.js
-assets/notifiche-locali-5.0.0.js
-
-LEGGIMI.txt, STORICO.txt e VERIFICA-5.0.4.txt sono documentazione facoltativa. Non modificare gli altri file.
+PACCHETTO COMPLETO — conserva come archivio di sicurezza. Per aggiornare una 5.0.3 originale usa la patch GitHub. Non sovrascrivere eventuali file personalizzati.
 
 Wallet-PRO 5.0.4 — aggiornamento da 5.0.3.
 PWA HTML/CSS/JavaScript, GitHub Pages; nessun Vite, Node o build necessario.

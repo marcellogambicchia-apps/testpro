@@ -1,0 +1,16 @@
+PATCH DA 5.0.6 ORIGINALE — solo cinque file applicativi da sostituire.
+
+Wallet-PRO 5.0.7 — candidata al collaudo, base 5.0.6 originale.
+Nessuna migrazione a Vite. Nessun dato personale o PDF di prova incluso.
+Backup: formato interno invariato, JSON con estensione .json e backup cifrato .lanna (AES-GCM); nomi Wallet-PRO. Dopo preparazione selezionare Scarica o Condividi/Salva su File con un secondo tocco. Non considerare una esportazione avviata una prova che il file sia stato salvato. Controllare il file in File; il promemoria usa l’ultima esportazione avviata. Ripristino: verifica automatica della struttura e dell’integrità, sostituisce i dati per backup completi correnti; nessuna fusione generale. File .txt eventualmente selezionabili per ripristino JSON, il contenuto viene verificato. Le operazioni tecniche sono nascoste dal menu, persistenza richiesta automaticamente se disponibile, preparazione offline automatica online salvo risparmio dati. Il DEBUG mostra lo stato. La persistenza può essere negata dal browser.
+Cedolini: classificazione con segnali combinati, anche su più pagine; data valuta separata dalla competenza, estrazione coordinate dei campi previdenziali/fiscali/TFR, celle vuote non inventate. Nessun valore del cedolino di test precaricato. L’assistente continua a usare le chiavi esistenti; i nuovi campi sono disponibili nella scheda, non tutti i possibili comandi P.A. sono stati collaudati.
+OneSignal: impostazioni e worker invariati; solo numero di versione diagnostico aggiornato. CSP mantenuta.
+
+Prima di aggiornare conserva il repository 5.0.6 e un backup esterno verificato; se l'esportazione non funziona, conserva l'app installata e non cancellare i dati Safari. Non disinstallare la PWA. Pubblica i cinque file applicativi nello stesso commit, mantenendo i percorsi:
+index.html
+sw.js
+version.json
+assets/protezione-locale-5.0.0.js
+assets/onesignal-config-5.0.0.js
+Attendi il deployment GitHub Pages; apri online e controlla la versione 5.0.7.
+Prova il cedolino di gennaio 2025, poi esporta un JSON e un cifrato, verifica nome/estensione e presenza nel sistema File. Testa il ripristino in una copia di prova o dopo backup verificato della destinazione. Controlla OneSignal e tastiera sul dispositivo. Non sostituire i file originali con una versione non collaudata su un'installazione priva di backup.

@@ -1,0 +1,7 @@
+WALLET-PRO 5.0.6 — VERIFICHE ESEGUITE
+- Evidenza dal DEBUG reale 5.0.5: CSP script-src-elem blocca https://api.onesignal.com durante init.
+- Differenza CSP verificata: solo l'origine HTTPS esatta aggiunta e gli hash inline aggiornati; nessun unsafe-inline per gli script.
+- 55/55 hash CSP verificati con DOMParser Chromium, 60/60 controlli sintassi JavaScript; zero attributi evento inline.
+- 21/21 test simulati OneSignal, 20/20 test simulati service worker, 17/17 hash risorse.
+- OneSignalSDKWorker.js identico all'archivio 3.1.0 fornito; 31 file originali invariati; nessuna modifica al modulo notifiche, database o manifest.
+- Test browser HTTPS del caricamento remoto non eseguibile: ERR_BLOCKED_BY_ADMINISTRATOR. Non testata ricezione push reale. Release candidata al collaudo.
